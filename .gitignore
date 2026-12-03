@@ -1,0 +1,70 @@
+# Downloaded OBS sources and dependencies (fetched by CMake from buildspec.json)
+/.deps/
+
+# Build output
+/build/
+/build_*/
+/out/
+/release/
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+/cmake/.CMakeBuildNumber
+*.lock.json
+
+# Compiled binaries and debug files
+*.dll
+*.exe
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.obj
+*.o
+*.so
+*.dylib
+*.a
+
+# Installers and packages
+*.msi
+*.zip
+*.7z
+*.pkg
+*.deb
+
+# IDE and editor settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.code-workspace
+
+# Node and website output
+node_modules/
+/website/dist/
+/website/.astro/
+
+# Test and coverage output
+/Testing/
+coverage/
+*.gcda
+*.gcno
+
+# Logs, dumps and local data
+*.log
+*.dmp
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
