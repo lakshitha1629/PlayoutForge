@@ -38,5 +38,11 @@ if(ENABLE_QT)
 endif()
 
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE src/plugin-main.cpp)
+target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE PLUGIN_AUTHOR="${PLUGIN_AUTHOR}")
 
 set_target_properties_plugin(${CMAKE_PROJECT_NAME} PROPERTIES OUTPUT_NAME ${_name})
+
+# OBS Studio 32+ reads the plugin ID and version for its Plugin Manager from data/manifest.json.
+string(JSON PLUGIN_DISPLAY_NAME GET ${buildspec} displayName)
+configure_file(src/manifest.json.in "${CMAKE_CURRENT_BINARY_DIR}/manifest.json" @ONLY)
+target_add_resource(${CMAKE_PROJECT_NAME} "${CMAKE_CURRENT_BINARY_DIR}/manifest.json")

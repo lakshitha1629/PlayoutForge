@@ -34,12 +34,13 @@ The plugin is written to `build_x64\RelWithDebInfo\playoutforge.dll`.
 
 ### Installing a development build
 
-Copy the build into the OBS per-machine plugin folder:
+Close OBS Studio, then install the build into the OBS per-machine plugin folder:
 
+```powershell
+cmake --install build_x64 --config RelWithDebInfo --prefix C:\ProgramData\obs-studio\plugins
 ```
-C:\ProgramData\obs-studio\plugins\playoutforge\bin\64bit\playoutforge.dll
-C:\ProgramData\obs-studio\plugins\playoutforge\data\locale\en-US.ini
-```
+
+This creates `C:\ProgramData\obs-studio\plugins\playoutforge\` containing `bin\64bit\playoutforge.dll` and the `data\` folder (`manifest.json` and `locale\`).
 
 To uninstall, delete `C:\ProgramData\obs-studio\plugins\playoutforge`.
 

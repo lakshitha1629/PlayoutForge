@@ -22,6 +22,8 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 OBS_DECLARE_MODULE()
 OBS_MODULE_USE_DEFAULT_LOCALE(PLUGIN_NAME, "en-US")
 
+OBS_MODULE_AUTHOR(PLUGIN_AUTHOR)
+
 MODULE_EXPORT const char *obs_module_name(void)
 {
 	return obs_module_text("PlayoutForge.Name");

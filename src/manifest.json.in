@@ -1,0 +1,10 @@
+{
+    "id": "@CMAKE_PROJECT_NAME@",
+    "display_name": "@PLUGIN_DISPLAY_NAME@",
+    "version": "@PLUGIN_VERSION@",
+    "description": "Broadcast automation and playout for OBS Studio.",
+    "urls": {
+        "repository": "@PLUGIN_WEBSITE@",
+        "website": "@PLUGIN_WEBSITE@"
+    }
+}
