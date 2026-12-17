@@ -10,8 +10,9 @@
       "name": "template",
       "hidden": true,
       "cacheVariables": {
-        "ENABLE_FRONTEND_API": false,
-        "ENABLE_QT": false
+        "ENABLE_FRONTEND_API": true,
+        "ENABLE_QT": true,
+        "PLAYOUTFORGE_BUILD_TESTS": true
       }
     },
     {
@@ -53,6 +54,24 @@
       "displayName": "Windows x64 CI",
       "description": "Windows CI build for x64 (RelWithDebInfo configuration)",
       "configuration": "RelWithDebInfo"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-x64",
+      "configurePreset": "windows-x64",
+      "displayName": "Windows x64",
+      "description": "Run unit tests for the Windows x64 build",
+      "configuration": "RelWithDebInfo",
+      "output": {"outputOnFailure": true}
+    },
+    {
+      "name": "windows-ci-x64",
+      "configurePreset": "windows-ci-x64",
+      "displayName": "Windows x64 CI",
+      "description": "Run unit tests for the Windows x64 CI build",
+      "configuration": "RelWithDebInfo",
+      "output": {"outputOnFailure": true}
     }
   ]
 }
