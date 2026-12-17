@@ -1,0 +1,40 @@
+name: Build
+
+on:
+  push:
+    branches: [main, dev]
+    paths-ignore: ['**.md', 'docs/**', 'website/**']
+  pull_request:
+    branches: [main, dev]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configure
+        run: cmake --preset windows-ci-x64
+
+      - name: Build
+        run: cmake --build --preset windows-ci-x64 --parallel
+
+      - name: Test
+        run: ctest --preset windows-ci-x64
+
+      - name: Package
+        run: ./scripts/package.ps1 -BuildDir build_x64
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: playoutforge-windows-x64
+          path: release/playoutforge-*
+          if-no-files-found: error
