@@ -1,0 +1,68 @@
+  <h1>Run a TV channel from OBS Studio</h1>
+  <p class="lead">PlayoutForge plays your videos, music and images from a playlist, on schedule, and can restart the stream if it drops. It is a free, open-source OBS plugin.</p>
+  <a class="btn" href="https://github.com/lakshitha1629/PlayoutForge/releases">Download for Windows</a>
+  <a class="btn alt" href="https://github.com/lakshitha1629/PlayoutForge">View the source</a>
+  <p class="small">Early version. Needs 64-bit Windows 10 or 11; tested with OBS Studio 32.2.2.</p>
+
+  <figure id="demos"><div class="video">
+    <video class="demo" id="main-demo" src="media/playoutforge-demo.mp4" poster="media/demo-poster.webp" width="1920" height="1080" controls muted playsinline preload="none" aria-label="Demo: clips are trimmed and put in a playlist, played in OBS Studio, and started by a schedule"></video>
+    <button type="button" id="play" aria-label="Play the demo"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button></div>
+    <figcaption>From a media library to a scheduled channel, in under two minutes. No sound.</figcaption></figure>
+
+  <section><h2>Trim clips and build the playlist</h2>
+    <p>Preview off air, mark where a clip starts and ends, then drag it into the playlist. Your files are never changed.</p>
+    <figure><video class="demo" src="media/manager.mp4" data-poster="media/manager.webp" width="1120" height="612" muted loop playsinline controls preload="none" aria-label="A music clip is previewed and trimmed in the Manager, then dragged into the playlist"></video></figure></section>
+
+  <section><h2>Put it on a schedule</h2>
+    <p>Start the playlist at a set time, once, every day or on chosen weekdays. <a href="docs/schedule-videos/">How to schedule videos in OBS</a></p>
+    <figure><video class="demo" src="media/schedule.mp4" data-poster="media/schedule.webp" width="1120" height="630" muted loop playsinline controls preload="none" aria-label="A daily event is added, and the playlist starts by itself when the time comes"></video></figure></section>
+
+  <section id="features"><h2>What it does</h2>
+    <dl>
+      <div><dt>Playlist</dt><dd>Repeat, shuffle, drag and drop, and M3U import and export. The next item is opened ahead of time, so items can follow without a black gap.</dd></div>
+      <div><dt>Schedule</dt><dd>Start or stop the playlist or the stream, or switch scenes: once, daily or weekly.</dd></div>
+      <div><dt>Stream Guardian</dt><dd>Starts a failed stream again, with growing delays between attempts.</dd></div>
+      <div><dt>Recovery</dt><dd>Shows a fallback scene when nothing can be played, and resumes where it left off after a restart or crash.</dd></div>
+      <div><dt>Your own setup</dt><dd>Works with your scenes, filters, audio mixer and streaming settings in OBS.</dd></div>
+      <div><dt>On your computer</dt><dd>No account, subscription or tracking.</dd></div>
+    </dl></section>
+
+  <section id="install"><h2>Install</h2>
+    <ol>
+      <li>Download the ZIP from <a href="https://github.com/lakshitha1629/PlayoutForge/releases">Releases</a> and close OBS Studio.</li>
+      <li>Extract it into <code>C:\ProgramData\obs-studio\plugins</code>.</li>
+      <li>Start OBS Studio and turn on <b>Docks → PlayoutForge</b>.</li>
+      <li>Click <b>Add…</b>, choose your files and press play.</li>
+    </ol>
+    <p>The <a href="docs/install/">installation guide</a> covers updating, removing and troubleshooting.</p></section>
+
+  <section><h2>Before you install</h2>
+    <dl>
+      <div><dt>Can it run a 24/7 stream?</dt><dd>Yes, as long as OBS stays open. Set the playlist to repeat and turn on automatic restart. <a href="docs/24-7-stream/">How to run a 24/7 stream</a></dd></div>
+      <div><dt>Does it work on Mac or Linux?</dt><dd>No. Only 64-bit Windows 10 and 11 are supported.</dd></div>
+      <div><dt>Is there a gap between videos?</dt><dd>Normally not, because the next one is opened early. After a very short item, the last picture may stay on air for a moment.</dd></div>
+      <div><dt>Can I add logos and text?</dt><dd>Yes. The player is a normal OBS source, so place anything you like above it.</dd></div>
+      <div><dt>Does it change my files?</dt><dd>No. Trim marks are stored in the playlist, and the files stay as they are.</dd></div>
+      <div><dt>Can it fade between items?</dt><dd>Not yet. Items are cut together.</dd></div>
+    </dl></section>
+<script>
+const video = document.getElementById('main-demo')
+const play = document.getElementById('play')
+// Hidden until it plays, so the browser does not draw a second play button.
+video.controls = false
+play.addEventListener('click', () => video.play())
+video.addEventListener('play', () => { play.hidden = true; video.controls = true })
+
+// The short demos load when they come near, and play while they are on screen.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const near = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) if (isIntersecting) target.poster = target.dataset.poster
+}, { rootMargin: '400px' })
+const visible = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) isIntersecting ? target.play().catch(() => {}) : target.pause()
+}, { threshold: 0.5 })
+for (const demo of document.querySelectorAll('video[data-poster]')) {
+  near.observe(demo)
+  if (!still) visible.observe(demo)
+}
+</script>

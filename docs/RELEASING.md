@@ -32,4 +32,4 @@ GitHub then builds, tests and packages that version, and creates a **draft** rel
 
 ## Website
 
-The site is in `website/`. It is published by the **Website** workflow when changes reach `main`. GitHub Pages has to be turned on once, under **Settings → Pages → Source → GitHub Actions**.
+The site is in `website/`, and its docs pages are built from the Markdown files in `docs/`. To see it locally, run `npm install` and `npm run build` in `website/`, then serve the `_site` folder. It is published by the **Website** workflow when changes reach `main`. GitHub Pages has to be turned on once, under **Settings → Pages → Source → GitHub Actions**.

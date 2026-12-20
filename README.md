@@ -25,6 +25,8 @@ Everything runs on your own computer, with no account, subscription or tracking.
 
 ## See it in action
 
+[Watch the full demo](https://lakshitha1629.github.io/PlayoutForge/#demos) (under two minutes, no sound)
+
 ### Play a playlist
 
 Items follow each other without a black gap, because the next one is opened ahead of time.
@@ -71,6 +73,8 @@ You need **Windows 10 or 11 (64-bit)** and **OBS Studio**. PlayoutForge is teste
 3. Press play. OBS adds a source named **PlayoutForge Player** to the scene.
 4. Open the **Schedule** tab, click **Add…** and choose when the playlist should start.
 5. Set up your streaming service in **Settings → Stream** as usual. Then start streaming yourself, or schedule that too.
+
+To stay on air around the clock, follow [how to run a 24/7 stream](docs/24_7_STREAM.md). For timetables, see [how to schedule videos](docs/SCHEDULE_VIDEOS.md).
 
 ## How it works with OBS
 

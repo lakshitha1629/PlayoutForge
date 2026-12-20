@@ -42,8 +42,7 @@ CMakeFiles/
 
 # Node and website output
 node_modules/
-/website/dist/
-/website/.astro/
+/_site/
 
 # Test and coverage output
 /Testing/
