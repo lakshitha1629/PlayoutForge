@@ -29,7 +29,7 @@ Everything runs on your own computer, with no account, subscription or tracking.
 
 Items follow each other without a black gap, because the next one is opened ahead of time.
 
-![The dock plays a station ident, an image and a news clip one after another, then skips ahead to the weather](docs/media/playout.gif)
+![The dock plays a station ident, an image and a news clip one after another, then a trimmed music clip and the weather](docs/media/playout.gif)
 
 ### Trim clips and build the playlist
 
